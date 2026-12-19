@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SULSEL STAT - Kelompok 3</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #243047;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #54d6b2;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #54d6b2;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102b50, #176b72);
+    color: white;
+    padding: 75px 8%;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.hero p {
+    line-height: 1.7;
+    max-width: 600px;
+}
+
+.tombol {
+    display: inline-block;
+    background: #54d6b2;
+    color: #102b50;
+    padding: 13px 24px;
+    margin-top: 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    width: 88%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.label {
+    color: #159b85;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.judul {
+    margin-bottom: 25px;
+}
+
+.judul h2 {
+    margin-bottom: 10px;
+}
+
+.judul p {
+    color: #718096;
+}
+
+.kartu-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.kartu {
+    background: white;
+    padding: 24px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #dce4ee;
+}
+
+.kartu p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.kartu h2 {
+    color: #176b72;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.bagian {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px #dce4ee;
+}
+
+.bagian h2 {
+    margin-bottom: 12px;
+}
+
+.filter {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #d5deea;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+input {
+    flex: 1;
+}
+
+.tabel-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background: #102b50;
+    color: white;
+    text-align: left;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+tbody tr:hover {
+    background: #f0f8f7;
+}
+
+.aksi {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 12px;
+}
+
+button {
+    background: #176b72;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #102b50;
+}
+
+.baris-grafik {
+    display: grid;
+    grid-template-columns: 175px 1fr 55px;
+    gap: 12px;
+    align-items: center;
+    margin: 13px 0;
+    font-size: 13px;
+}
+
+.batang-latar {
+    height: 13px;
+    background: #e8eef4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.batang {
+    height: 100%;
+    background: #159b85;
+    border-radius: 20px;
+}
+
+.nilai {
+    text-align: right;
+    font-weight: bold;
+}
+
+.tentang p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.tentang h3 {
+    margin: 22px 0 10px;
+}
+
+.tentang ul {
+    padding-left: 22px;
+    line-height: 2;
+}
+
+.tentang a {
+    color: #176b72;
+}
+
+footer {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+@media(max-width: 850px) {
+    .kartu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav a {
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .kartu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filter, .aksi {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .baris-grafik {
+        grid-template-columns: 105px 1fr 45px;
+        gap: 7px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SULSEL<span>STAT</span></div>
+
+    <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#statistik">Statistik</a>
+        <a href="#grafik">Grafik</a>
+        <a href="#tentang">Tentang</a>
+    </nav>
+</header>
+
+<section class="hero" id="beranda">
+    <p class="label" style="color:#75e4cb">
+        PORTAL DATA STATISTIK
+    </p>
+
+    <h1>Data Statistik<br>Sulawesi Selatan</h1>
+
+    <p>
+        Website informasi dan visualisasi data kemiskinan
+        kabupaten/kota di Provinsi Sulawesi Selatan.
+    </p>
+
+    <a href="#statistik" class="tombol">Lihat Data</a>
+</section>
+
+<main class="container">
+
+    <section class="judul">
+        <p class="label">DASHBOARD STATISTIK</p>
+        <h2>Ringkasan Data Kemiskinan</h2>
+        <p>Data BPS Provinsi Sulawesi Selatan, Maret 2025</p>
+    </section>
+
+    <section class="kartu-container">
+
+        <div class="kartu">
+            <p>Jumlah Kabupaten/Kota</p>
+            <h2>24</h2>
+            <small>Wilayah Sulawesi Selatan</small>
+        </div>
+
+        <div class="kartu">
+            <p>Persentase Kemiskinan</p>
+            <h2>7,60%</h2>
+            <small>Tingkat provinsi</small>
+        </div>
+
+        <div class="kartu">
+            <p>Penduduk Miskin</p>
+            <h2>698,13</h2>
+            <small>Ribu jiwa</small>
+        </div>
+
+        <div class="kartu">
+            <p>Tahun Data</p>
+            <h2>2025</h2>
+            <small>Periode Maret</small>
+        </div>
+
+    </section>
+
+    <section class="bagian" id="statistik">
+
+        <p class="label">DATA WILAYAH</p>
+        <h2>Statistik Kabupaten/Kota</h2>
+
+        <div class="filter">
+
+            <input
+                type="text"
+                id="inputCari"
+                placeholder="Cari kabupaten/kota..."
+                onkeyup="tampilkanData()"
+            >
+
+            <select id="pilihanUrut" onchange="tampilkanData()">
+                <option value="nama">Urutkan Nama</option>
+                <option value="tertinggi">Kemiskinan Tertinggi</option>
+                <option value="terendah">Kemiskinan Terendah</option>
+            </select>
+
+        </div>
+
+        <div class="tabel-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Kabupaten/Kota</th>
+                        <th>Jumlah Miskin (Ribu)</th>
+                        <th>Persentase (%)</th>
+                    </tr>
+                </thead>
+
+                <tbody id="isiTabel"></tbody>
+            </table>
+        </div>
+
+        <div class="aksi">
+            <p id="jumlahData">Menampilkan 24 wilayah</p>
+            <button onclick="eksporCSV()">Unduh Data CSV</button>
+        </div>
+
+    </section>
+
+    <section class="bagian" id="grafik">
+
+        <p class="label">VISUALISASI DATA</p>
+        <h2>Grafik Persentase Kemiskinan</h2>
+
+        <p>
+            Perbandingan persentase penduduk miskin
+            di setiap kabupaten/kota.
+        </p>
+
+        <div id="grafikBatang"></div>
+
+    </section>
+
+    <section class="bagian tentang" id="tentang">
+
+        <p class="label">TENTANG PROYEK</p>
+        <h2>SULSEL STAT</h2>
+
+        <p>
+            SULSEL STAT merupakan website informasi statistik
+            yang menyajikan data kemiskinan kabupaten/kota
+            di Provinsi Sulawesi Selatan.
+        </p>
+
+        <h3>Tujuan Website</h3>
+
+        <p>
+            Mempermudah pengguna melihat, mencari,
+            membandingkan, dan memahami informasi statistik
+            melalui tabel dan grafik.
+        </p>
+
+        <h3>Anggota Kelompok 3</h3>
+
+        <ul>
+            <li>Mubran</li>
+            <li>Rara Ramadhani</li>
+            <li>Renita</li>
+        </ul>
+
+        <p><b>Kelas:</b> Statistika B 2025</p>
+
+        <p>
+            <b>Sumber Data:</b>
+            <a href="https://sulsel.bps.go.id/" target="_blank">
+                Badan Pusat Statistik Sulawesi Selatan
+            </a>
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>SULSEL STAT | Kelompok 3 | Statistika B 2025</p>
+    <p>Proyek UAS Website Statistik</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+
+<script>
+
+// ===== KONFIGURASI SUPABASE (ganti dengan milik kalian) =====
+const SUPABASE_URL = "https://tfovqzdiwfehxabybwwx.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_vLKsjHA6YE3qe8dkbDmvtw_YwNemv62";
+
+// DATA CADANGAN (dipakai kalau Supabase gagal dimuat)
+
+let dataCadangan = [
+    {nama:"Kepulauan Selayar", jumlah:14.77, persen:10.61},
+    {nama:"Bulukumba", jumlah:25.88, persen:6.06},
+    {nama:"Bantaeng", jumlah:14.74, persen:7.68},
+    {nama:"Jeneponto", jumlah:42.56, persen:11.42},
+    {nama:"Takalar", jumlah:22.17, persen:7.27},
+    {nama:"Gowa", jumlah:54.04, persen:6.64},
+    {nama:"Sinjai", jumlah:18.44, persen:7.41},
+    {nama:"Maros", jumlah:32.67, persen:8.90},
+    {nama:"Pangkajene dan Kepulauan", jumlah:40.37, persen:11.60},
+    {nama:"Barru", jumlah:14.13, persen:8.00},
+    {nama:"Bone", jumlah:69.73, persen:9.13},
+    {nama:"Soppeng", jumlah:15.34, persen:6.65},
+    {nama:"Wajo", jumlah:24.15, persen:5.86},
+    {nama:"Sidenreng Rappang", jumlah:15.20, persen:4.91},
+    {nama:"Pinrang", jumlah:32.52, persen:8.38},
+    {nama:"Enrekang", jumlah:23.09, persen:10.73},
+    {nama:"Luwu", jumlah:41.76, persen:10.97},
+    {nama:"Tana Toraja", jumlah:25.82, persen:10.54},
+    {nama:"Luwu Utara", jumlah:35.03, persen:10.74},
+    {nama:"Luwu Timur", jumlah:18.55, persen:5.79},
+    {nama:"Toraja Utara", jumlah:24.48, persen:10.05},
+    {nama:"Kota Makassar", jumlah:71.63, persen:4.43},
+    {nama:"Kota Parepare", jumlah:6.73, persen:4.44},
+    {nama:"Kota Palopo", jumlah:14.31, persen:7.18}
+];
+
+
+let dataWilayah = dataCadangan;
+
+// AMBIL DATA DARI SUPABASE
+
+async function ambilDataSupabase() {
+    try {
+        const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data, error } = await db
+            .from("kemiskinan")
+            .select("nama, jumlah, persen");
+
+        if (error) throw error;
+
+        if (data && data.length > 0) {
+            dataWilayah = data.map(function(d) {
+                return {
+                    nama: d.nama,
+                    jumlah: Number(d.jumlah),
+                    persen: Number(d.persen)
+                };
+            });
+        }
+    } catch (e) {
+        console.error("Gagal ambil data Supabase, pakai data cadangan:", e);
+    }
+}
+
+
+// FUNGSI TABEL DAN PENCARIAN
+
+function tampilkanData() {
+
+    let cari = document.getElementById("inputCari").value.toLowerCase();
+
+    let urut = document.getElementById("pilihanUrut").value;
+
+    let hasil = [];
+
+    for (let i = 0; i < dataWilayah.length; i++) {
+
+        if (dataWilayah[i].nama.toLowerCase().includes(cari)) {
+            hasil.push(dataWilayah[i]);
+        }
+
+    }
+
+    if (urut == "tertinggi") {
+
+        hasil.sort(function(a,b) {
+            return b.persen - a.persen;
+        });
+
+    } else if (urut == "terendah") {
+
+        hasil.sort(function(a,b) {
+            return a.persen - b.persen;
+        });
+
+    } else {
+
+        hasil.sort(function(a,b) {
+            return a.nama.localeCompare(b.nama);
+        });
+
+    }
+
+    let isi = "";
+
+    for (let i = 0; i < hasil.length; i++) {
+
+        isi += "<tr>";
+        isi += "<td>" + (i + 1) + "</td>";
+        isi += "<td>" + hasil[i].nama + "</td>";
+        isi += "<td>" + hasil[i].jumlah.toFixed(2).replace(".", ",") + "</td>";
+        isi += "<td>" + hasil[i].persen.toFixed(2).replace(".", ",") + "%</td>";
+        isi += "</tr>";
+
+    }
+
+    document.getElementById("isiTabel").innerHTML = isi;
+
+    document.getElementById("jumlahData").innerHTML =
+        "Menampilkan " + hasil.length + " dari 24 wilayah";
+
+}
+
+
+// FUNGSI GRAFIK
+
+function tampilkanGrafik() {
+
+    let isi = "";
+
+    let dataUrut = dataWilayah.slice();
+
+    dataUrut.sort(function(a,b) {
+        return b.persen - a.persen;
+    });
+
+    for (let i = 0; i < dataUrut.length; i++) {
+
+        let lebar = (dataUrut[i].persen / 12) * 100;
+
+        isi += `
+            <div class="baris-grafik">
+                <div>${dataUrut[i].nama}</div>
+
+                <div class="batang-latar">
+                    <div class="batang" style="width:${lebar}%"></div>
+                </div>
+
+                <div class="nilai">${dataUrut[i].persen.toFixed(2)}%</div>
+            </div>
+        `;
+
+    }
+
+    document.getElementById("grafikBatang").innerHTML = isi;
+
+}
+
+
+// FUNGSI DOWNLOAD CSV
+
+function eksporCSV() {
+
+    let csv = "Kabupaten/Kota,Jumlah Miskin (Ribu),Persentase (%)\n";
+
+    for (let i = 0; i < dataWilayah.length; i++) {
+
+        csv += dataWilayah[i].nama + ",";
+        csv += dataWilayah[i].jumlah + ",";
+        csv += dataWilayah[i].persen + "\n";
+
+    }
+
+    let file = new Blob([csv], {
+        type: "text/csv;charset=utf-8;"
+    });
+
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(file);
+    link.download = "data-kemiskinan-sulsel-2025.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+
+}
+
+
+// MENJALANKAN PROGRAM
+
+ambilDataSupabase().then(function() {
+    tampilkanData();
+    tampilkanGrafik();
+});
+
+</script>
+
+</body>
+</html>
